@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EWC PICKEM WORLD PORTAL</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+            background-color: #060913;
+            color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+        header {
+            width: 100%;
+            background: #0a0e1a;
+            padding: 25px 0;
+            text-align: center;
+            border-bottom: 3px solid #7000ff;
+        }
+        .banner-commercial-root {
+            width: 90%;
+            max-width: 1300px;
+            background: rgba(112,0,255,0.2);
+            border: 2px solid #7000ff;
+            padding: 14px;
+            text-align: center;
+            margin: 20px 0 10px 0;
+            border-radius: 8px;
+        }
+        .banner-commercial-root a {
+            color: #00ffaa;
+            font-weight: 900;
+            text-decoration: none;
+        }
+        .status-timer-bar {
+            width: 90%;
+            max-width: 1300px;
+            background: #090e1a;
+            border: 1px solid #1e2640;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .random-btn {
+            background: transparent;
+            border: 1px solid #ff007a;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .scroll-container-bracket {
+            width: 95%;
+            max-width: 1450px;
+            overflow-x: auto;
+            padding: 15px 0;
+            margin-bottom: 40px;
+        }
+        .grand-node-tree {
+            display: flex;
+            gap: 40px;
+            background: transparent;
+            padding: 10px 10px;
+            min-width: 1350px;
+        }
+        .stage-vertical-column {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 280px;
+            flex-shrink: 0;
+            min-height: 550px;
+        }
+        .stage-vertical-column.final-stacked-layout {
+            width: 300px;
+            justify-content: space-between;
+        }
+        .header-stage-title {
+            text-align: center;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 900;
+            color: #00ffaa;
+            border-bottom: 2px solid #1e2640;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .card-match-block {
+            background-color: #0f1424;
+            border: 1px solid #1e2640;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            position: relative;
+        }
+        .match-bo-badge {
+            position: absolute;
+            right: 10px;
+            top: 38%;
+            font-size: 10px;
+            color: #8fa0b5;
+            font-weight: bold;
+        }
+        .team-clickable-row {
+            display: flex;
+            align-items: center;
+            padding: 8px;
+            margin: 4px 0;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .team-clickable-row:hover { background: rgba(0, 255, 170, 0.05); }
+        .team-clickable-row.active-winner {
+            border-left: 3px solid #ff007a;
+            background: rgba(255, 0, 122, 0.12);
+        }
+        .team-name-text { font-size: 0.95rem; font-weight: 600; }
+        .final-box-sub-wrapper {
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            background: rgba(10, 14, 26, 0.5);
+            border-radius: 6px;
+        }
+        .sub-stage-label {
+            font-size: 11px;
+            color: #ff007a;
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .winner-podium-zone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        .empty-podium-placeholder {
+            border: 2px dashed #1e2640;
+            padding: 40px 20px;
+            border-radius: 8px;
+            color: #8fa0b5;
+            text-align: center;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        .champion-display-card {
+            background: #151d33;
+            border: 2px solid #ff007a;
+            padding: 30px 20px;
+            border-radius: 8px;
+            text-align: center;
+            width: 100%;
+        }
+        .giveaway-root-panel {
+            width: 90%;
+            max-width: 1300px;
+            background: #0f1424;
+            border: 1px solid rgba(255, 0, 122, 0.2);
+            padding: 25px;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+        .skins-display-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .skin-item-card {
+            background: #060913;
+            border: 1px solid #1e2640;
+            border-radius: 6px;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+        }
+        .skin-tag-price {
+            position: absolute;
+            top: 12px; right: 12px;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        .skin-title-label { font-size: 13px; font-weight: bold; margin-top: 10px; }
+        .condition-container-box {
+            background: #060913;
+            border: 1px solid #00ffaa;
+            border-radius: 6px;
+        }
+        .condition-top-header {
+            background: #00ffaa;
+            color: #000;
+            padding: 12px 20px;
+            font-weight: 900;
+        }
+        .condition-main-body { padding: 20px; }
+        .ticket-input-form { display: flex; gap: 15px; flex-wrap: wrap; margin-top: 20px; }
+        .ticket-input-form input {
+            background: #0f1424;
+            border: 1px solid #1e2640;
+            padding: 14px;
+            color: #fff;
+            border-radius: 4px;
+            flex: 1;
+        }
+        .ticket-submit-btn {
+            background: #ff007a;
+            color: #fff;
+            border: none;
+            padding: 14px 30px;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .modal-blur-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(3, 5, 11, 0.9);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+        }
+        .modal-inner-card {
+            background: #0f1424;
+            padding: 30px;
+            border-radius: 8px;
+            border: 1px solid #00ffaa;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+        }
+        .ticket-secure-box { background: #000; padding: 15px; border: 1px dashed #ff007a; margin: 20px 0; }
+        .output-hash-code { font-size: 20px; color: #00ffaa; font-weight: bold; font-family: monospace; }
+        .tg-redirect-btn { display: block; background: #2481cc; color: #fff; padding: 12px; text-decoration: none; border-radius: 4px; margin-top: 20px; font-weight: bold; }
+        .modal-close-trigger { background: transparent; border: none; color: #8fa0b5; margin-top: 15px; cursor: pointer; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="banner-commercial-root">
+        <a href="https://t.me" target="_blank">🚀 КУПИТЬ РЕКЛАМУ / СОТРУДНИЧЕСТВО: @pickemsimulator</a>
+    </div>
+
+    <div class="status-timer-bar">
+        <div>
+            <span style="background: rgba(0,255,170,0.15); color: #00ffaa; padding: 4px 10px; border-radius: 4px; border: 1px solid #00ffaa;">Прием прогнозов</span>
+            <span style="margin-left: 15px;">До старта матчей: <span id="countdown-timer" style="color: #ff4757; font-weight: bold;">00:00:00</span></span>
+        </div>
+        <button id="btn-random-pick" class="random-btn">🎰 Рандомный выбор</button>
+    </div>
+
+    <div class="scroll-container-bracket">
+        <div class="grand-node-tree">
+            <div class="stage-vertical-column">
+                <div class="header-stage-title">1/8 Финала (BO3)</div>
+                <div class="matchups-list" id="stage-8"></div>
+            </div>
+            <div class="stage-vertical-column">
+                <div class="header-stage-title">1/4 Финала (BO3)</div>
+                <div class="matchups-list" id="stage-4"></div>
+            </div>
+            <div class="stage-vertical-column">
+                <div class="header-stage-title">Полуфинал (BO3)</div>
+                <div class="matchups-list" id="stage-2"></div>
+            </div>
+            <div class="stage-vertical-column final-stacked-layout">
+                <div>
+                    <div class="header-stage-title">Финалы плей-офф</div>
+                    <div class="final-box-sub-wrapper" id="stage-1"></div>
+                </div>
+                <div class="final-box-sub-wrapper" style="margin-top: 20px;" id="stage-3rd"></div>
+            </div>
+            <div class="stage-vertical-column">
+                <div class="header-stage-title">Чемпион EWC</div>
+                <div class="winner-podium-zone" id="winner-zone">
+                    <div class="empty-podium-placeholder">Заполните сетку для определения чемпиона</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="giveaway-root-panel">
+        <h2 class="giveaway-main-title">🎁 РОЗЫГРЫШ 5 ТОП-СКИНОВ (КАЖДЫЙ ПО $100 - $250)</h2>
+        <p class="giveaway-rules-summary">Призы разыгрываются среди тех, у кого сетка совпадет полностью. Если таких будет больше 5, выберем топ через рандомайзер.</p>
+        
+        <div class="skins-display-grid">
+            <div class="skin-item-card"><div class="skin-tag-price">$245.00</div><div class="skin-title-label">M4A1-S | Принтстрим</div></div>
+            <div class="skin-item-card"><div class="skin-tag-price">$189.50</div><div class="skin-title-label">AWP | Хроматическая аберрация</div></div>
+            <div class="skin-item-card"><div class="skin-tag-price">$155.00</div><div class="skin-title-label">AK-47 | Легион Анубиса</div></div>
+            <div class="skin-item-card"><div class="skin-tag-price">$120.00</div><div class="skin-title-label">Glock-18 | Королева пуль</div></div>
+            <div class="skin-item-card"><div class="skin-tag-price">$210.00</div><div class="skin-title-label">Desert Eagle | Поток информации</div></div>
+        </div>
+
+        <div class="condition-container-box">
+            <div class="condition-top-header">⚠️ ОБЯЗАТЕЛЬНОЕ УСЛОВИЕ УЧАСТИЯ</div>
+            <div class="condition-main-body">
+                <ol>
+                    <li>Заполни всю сетку прогнозов выше (включая Чемпиона и Матч за 3 место).</li>
+                    <li>Введи свой Telegram никнейм в поле ниже.</li>
+                    <li><strong>Скопируй код билета и отправь его в наш Telegram-канал!</strong></li>
+                </ol>
+                <div class="ticket-input-form">
+                    <input type="text" id="tg-username" placeholder="@ваш_телеграм_ник" />
+                    <button id="btn-generate-ticket" class="ticket-submit-btn">Получить билет участника</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-blur-overlay" id="ticket-modal">
+        <div class="modal-inner-card">
+            <h2>🎟️ Ваш билет сгенерирован!</h2>
+            <div class="ticket-secure-box">
+                <p><strong>Аккаунт:</strong> <span id="ticket-user"></span></p>
+                <div class="output-hash-code" id="ticket-code-value">EWC-XXXX-XXXX</div>
+            </div>
+            <a href="https://t.me" target="_blank" class="tg-redirect-btn">🔗 Отправить в t.me/pickemsimulator</a>
+            <button class="modal-close-trigger" id="close-modal">Закрыть окно</button>
+        </div>
+    </div>
+        function setupAppEvents() {
+            document.getElementById("btn-random-pick").onclick = function() {
+                for(let i=0; i<8; i++) { selections.stage8[i] = initialTeams[i*2 + Math.floor(Math.random()*2)]; }
+                updateStage4();
+                for(let i=0; i<4; i++) { selections.stage4[i] = selections.stage8[i*2 + Math.floor(Math.random()*2)]; }
+                updateStage2();
+                for(let i=0; i<2; i++) {
+                    let r = Math.floor(Math.random()*2);
+                    selections.stage2[i] = selections.stage4[i*2 + r];
+                    selections.loserStage2[i] = selections.stage4[i*2 + (r===0?1:0)];
+                }
+                updateFinals();
+                selections.stage1 = selections.stage2[Math.floor(Math.random()*2)];
+                selections.stage3rd = selections.loserStage2[Math.floor(Math.random()*2)];
+                renderStage8(); updateStage4(); updateStage2(); updateFinals(); chooseChampion();
+            };
+
+            document.getElementById("btn-generate-ticket").onclick = function() {
+                if(ticketGenerated) { alert("Вы уже получили свой билет!"); return; }
+                if(!selections.winner) { alert("Сначала заполни всю сетку!"); return; }
+                const tg = document.getElementById("tg-username").value.trim();
+                if(!tg || !tg.startsWith("@")) { alert("Введите ник в формате @username"); return; }
+                let str = tg + selections.winner.id;
+                let hash = 0; for (let i = 0; i < str.length; i++) { hash = (hash << 5) - hash + str.charCodeAt(i); hash |= 0; }
+                document.getElementById("ticket-user").innerText = tg;
+                document.getElementById("ticket-code-value").innerText = "EWC-" + Math.abs(hash);
+                document.getElementById("ticket-modal").style.display = "flex";
+                ticketGenerated = true;
+                document.getElementById("btn-generate-ticket").innerText = "Билет выдан";
+            };
+
+            document.getElementById("close-modal").onclick = function() {
+                document.getElementById("ticket-modal").style.display = "none";
+            };
+        }
+    </script>
+</body>
+</html>
